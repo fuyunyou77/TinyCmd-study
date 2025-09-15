@@ -9,7 +9,7 @@ int main(void)
     TinyCmd_Add_Cmd(&Help);
     TinyCmd_SendChar=(void*)putchar;
 
-    printf("#tinycmd>");
+    TinyCmd_Report("#tinycmd>");
     while (1)
     {
 
@@ -19,8 +19,8 @@ int main(void)
             continue;
         }
 
-        printf("#tinycmd>");
         TinyCmd_Handler();
+        TinyCmd_Report("#tinycmd>");
     }
 
     return 0;
