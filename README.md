@@ -1,17 +1,22 @@
 # About
-TinyCmd is a compact command module that running on microcontrollers. It provide a bash-like control system with callback function.
 
-
+[TinyCmd](https://github.com/lyg09270/TinyCmd) is a compact command module that running on microcontrollers. It provide a bash-like control system with callback function.
 
 <img src=".\media\TinyCmd_Logo.jpg" alt="LOGO" width="400" height="auto">
 
+This repo is a fork of [TinyCmd](https://github.com/lyg09270/TinyCmd) designed for beginners of the c language.
+**Main Changes**
+
+- Remove the code examples related to microcontrollers
+- Modify it to the command-line framework for the x86 environment
+
 # Documentation
 
-[README简体中文](./README_ZH.md)		
+[README简体中文](./README_ZH.md)
 
-[README](./README.md)		
+[README](./README.md)
 
-### API Reference
+## API Reference
 
 [API手册中文](./API_Reference_ZH.md)
 
@@ -19,36 +24,4 @@ TinyCmd is a compact command module that running on microcontrollers. It provide
 
 # Test
 
-Compile the demo  by`gcc *.c` and run
 
-- `./a.exe`
-- `./a.out`
-
-
-
-#### Output
-
-<img src=".\media\Output.jpg" alt="Output" width="400" height="auto">
-You can see more detail in demo.c
-
-
-
-### Test on STM32F103C8T6
-
-The test schematic is shown below.
-
-Demo path:`.\Demo\STM32F103C8T6\Demo_ARMCompiler6`
-
-<img src=".\media\TinyCmd_STM32_Demo.jpg" alt="Schematic" width="400" height="auto">
-
-### Test on Arduino Uno
-
-The test schematic is shown below.
-
-Demo path:`.\Demo\Arduino\ATMEGA328P`
-
-<img src=".\media\TinyCmd_Arduino_Uno.jpg" alt="Schematic" width="400" height="auto">
-
-
-
-#### Coming soon...
