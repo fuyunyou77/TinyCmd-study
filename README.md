@@ -17,6 +17,7 @@ Fortunately, TinyCmd has low external coupling, requiring minimal changes to run
 
 For example, in STM32 microcontrollers, you only need a serial port character transmission function and a serial port interrupt function (if interrupts are required) to implement a command-line system controlling various features, such as turning LEDs on/off, adjusting PWM output, and more.
 
+<img src=".\media\TinyCmd_Logo.jpg" alt="LOGO" width="400" height="auto">
 
 ## TinyCmd Features
 
