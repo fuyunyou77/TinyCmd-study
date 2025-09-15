@@ -31,6 +31,10 @@
 extern "C" {
 #endif
 
+/**********Private Include********/
+#include <stdarg.h>
+#include <time.h>
+
 //This macro is used to send a character to the user
 //If you have a "putchar" function but it has different type from
 //"typedef void (*SendCharFunc)(char c);" such as "int (*SendCharFunc)(char c)"
@@ -45,10 +49,10 @@ extern "C" {
 #define CMD_NAME_LENGTH 8
 
 //Total amount of avilable commands in the list
-#define CMD_LIST_SIZE  6
+#define CMD_LIST_SIZE  20
 
 //Maximum number of tokens in a command
-#define CMD_MAX_TOKENS 4
+#define CMD_MAX_TOKENS 6
 
 //Maximum number of parameters in a command
 #define CMD_MAX_PARAMS (CMD_MAX_TOKENS - 1)
@@ -129,8 +133,10 @@ TinyCmd_Status TinyCmd_Arg_Check(const char* arg1,TinyCmd_Counter_Type p_arg2);
 TinyCmd_Counter_Type TinyCmd_Arg_Get_Len(TinyCmd_Counter_Type p_arg);
 TinyCmd_Status TinyCmd_Arg_To_Num(TinyCmd_Counter_Type p_arg, void* out_val, TinyCmd_NumType type);
 TinyCmd_Status TinyCmd_Report(const char* format, ...);
-void TinyCmd_Init(void);
+
 unsigned char Help_Callback(void);
+unsigned char Calc_Callback(void);
+unsigned char Date_Callback(void);
 
 #ifdef __cplusplus
 }

@@ -25,7 +25,6 @@
  */
 
 #include "TinyCmd.h"
-#include <stdarg.h>
 #ifndef NULL
 #define NULL ((void *)0)
 #endif //NULL
@@ -709,14 +708,97 @@ TinyCmd_Status TinyCmd_Report(const char* format, ...)
     return TINYCMD_SUCCESS;
 }
 
-void TinyCmd_Init(void)
-{
-    token_count = 0;
-    TinyCmd_Buf_Clear();
-    TinyCmdRunning_Cmd.length = 0;
-}
 /*******************Private Define CMD Handler Functions********************/
 unsigned char Help_Callback(void)
 {
-    TinyCmd_Report("Help_Handler\n");
+    TinyCmd_Report("Available commands:\n");
+    for (TinyCmd_Counter_Type i = 0; i < TinyCmdRunning_Cmd.length; i++)
+    {
+        TinyCmd_Report(" - %s\n", TinyCmdRunning_Cmd.list[i]->command);
+    }
+    return TINYCMD_SUCCESS;
+}
+
+unsigned char Calc_Callback(void)
+{
+    double num1, num2;
+    double result;
+    TinyCmd_Status status;
+
+    // 检查参数数量：至少需要三个参数（两个操作数和一个运算符）
+    if (TinyCmd_buf.arg[0] == NULL || TinyCmd_buf.arg[1] == NULL || TinyCmd_buf.arg[2] == NULL)
+    {
+        TinyCmd_Report("Error: Not enough arguments. Usage: calc <num1> <op> <num2>\ne.g. calc 1 + 2\n");
+        return TINYCMD_FAILED;
+    }
+
+    // 将第一个参数转换为浮点数
+    status = TinyCmd_Arg_To_Num(0, &num1, TINYCMD_DOUBLE);
+    if (status != TINYCMD_SUCCESS)
+    {
+        TinyCmd_Report("Error: First argument is not a valid number\n");
+        return TINYCMD_FAILED;
+    }
+
+    // 将第三个参数转换为浮点数
+    status = TinyCmd_Arg_To_Num(2, &num2, TINYCMD_DOUBLE);
+    if (status != TINYCMD_SUCCESS)
+    {
+        TinyCmd_Report("Error: Third argument is not a valid number\n");
+        return TINYCMD_FAILED;
+    }
+
+    // 检查运算符并执行相应运算
+    if (TinyCmd_strcmp(TinyCmd_buf.arg[1], "+") == 0)
+    {
+        result = num1 + num2;
+    }
+    else if (TinyCmd_strcmp(TinyCmd_buf.arg[1], "-") == 0)
+    {
+        result = num1 - num2;
+    }
+    else if (TinyCmd_strcmp(TinyCmd_buf.arg[1], "*") == 0)
+    {
+        result = num1 * num2;
+    }
+    else if (TinyCmd_strcmp(TinyCmd_buf.arg[1], "/") == 0)
+    {
+        if (num2 == 0.0)
+        {
+            TinyCmd_Report("Error: Division by zero is not allowed\n");
+            return TINYCMD_FAILED;
+        }
+        result = num1 / num2; // 浮点数除法
+    }
+    else
+    {
+        TinyCmd_Report("Error: Invalid operator. Supported operators: +, -, *, /\n");
+        return TINYCMD_FAILED;
+    }
+
+    // 输出浮点数结果，保留6位小数
+    TinyCmd_Report("Result: %.6f\n", result);
+
+    return TINYCMD_SUCCESS;
+}
+
+unsigned char Date_Callback(void)
+{
+    // 获取当前时间
+    time_t rawtime;
+    struct tm *timeinfo;
+    time(&rawtime);//获取当前时间
+    timeinfo = localtime(&rawtime);//将时间转换为本地时间
+
+    // 解析可选参数
+    const char *format = "%Y-%m-%d %H:%M:%S"; // 默认格式
+
+    // 格式化时间
+    char buffer[80];
+    strftime(buffer, sizeof(buffer), format, timeinfo);
+
+    // 输出结果
+    TinyCmd_Report("%s\n", buffer);
+
+    return TINYCMD_SUCCESS;
 }

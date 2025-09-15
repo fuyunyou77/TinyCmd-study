@@ -2,11 +2,15 @@
 #include <stdio.h>
 
 TinyCmd_Command Help = {.command = "help", .callback = &Help_Callback};
+TinyCmd_Command Calc = {.command = "calc", .callback = &Calc_Callback};
+TinyCmd_Command Date = {.command = "date", .callback = &Date_Callback};
 
 int main(void)
 {
-    TinyCmd_Init();
     TinyCmd_Add_Cmd(&Help);
+    TinyCmd_Add_Cmd(&Calc);
+    TinyCmd_Add_Cmd(&Date);
+    
     TinyCmd_SendChar=(void*)putchar;
 
     TinyCmd_Report("#tinycmd>");

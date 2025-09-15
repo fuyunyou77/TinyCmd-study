@@ -39,12 +39,18 @@
 
 # 测试功能
 
-- 编译 `gcc .\main.c .\TinyCmd.c -o main.exe`
-- 运行 `./main.exe`
+  编译 `gcc .\main.c .\TinyCmd.c -o main.exe`
+
+  运行 `./main.exe`
+
+## 可用命令
+
+- `help`：显示可用命令
+- `calc`：简单的计算器，支持加减乘除（浮点运算）
+- `date`：显示日期和时间
 
 ## 输出
 
-//TODO：修改输出图片
-<img src=".\media\Output.jpg" alt="Output" width="400" height="auto">
+<img src=".\media\Output.png" alt="Output" width="400" height="auto">
 
 ## TinyCmd仍会更新，敬请期待...
